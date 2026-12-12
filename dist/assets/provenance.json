@@ -1,0 +1,82 @@
+{
+  "license": "https://polyhaven.com/license",
+  "assets": [
+    {
+      "file": "terrain-macro.jpg",
+      "asset": "aerial_grass_rock",
+      "map": "Diffuse",
+      "resolution": "1k",
+      "source": "https://polyhaven.com/a/aerial_grass_rock",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg",
+      "license": "CC0-1.0",
+      "bytes": 666655,
+      "sha256": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d"
+    },
+    {
+      "file": "grass-color.jpg",
+      "asset": "grass_ground",
+      "map": "Diffuse",
+      "resolution": "1k",
+      "source": "https://polyhaven.com/a/grass_ground",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_diff_1k.jpg",
+      "license": "CC0-1.0",
+      "bytes": 876584,
+      "sha256": "a79cc5ed65af0f80261b39a383b64a8c5272c5144d724deb43dbc29f0e4cd19b"
+    },
+    {
+      "file": "grass-normal.jpg",
+      "asset": "grass_ground",
+      "map": "nor_gl",
+      "resolution": "1k",
+      "source": "https://polyhaven.com/a/grass_ground",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_nor_gl_1k.jpg",
+      "license": "CC0-1.0",
+      "bytes": 1310516,
+      "sha256": "7000e2ccd479bb7b66dcdf4faef7b47554324566886314ca620cbf03e274e826"
+    },
+    {
+      "file": "asphalt-color.jpg",
+      "asset": "asphalt_02",
+      "map": "Diffuse",
+      "resolution": "1k",
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+      "license": "CC0-1.0",
+      "bytes": 731707,
+      "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed"
+    },
+    {
+      "file": "asphalt-normal.jpg",
+      "asset": "asphalt_02",
+      "map": "nor_gl",
+      "resolution": "1k",
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+      "license": "CC0-1.0",
+      "bytes": 1240122,
+      "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3"
+    },
+    {
+      "file": "asphalt-roughness.jpg",
+      "asset": "asphalt_02",
+      "map": "Rough",
+      "resolution": "1k",
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_rough_1k.jpg",
+      "license": "CC0-1.0",
+      "bytes": 544032,
+      "sha256": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712"
+    },
+    {
+      "file": "bark-color.jpg",
+      "asset": "bark_brown_02",
+      "map": "Diffuse",
+      "resolution": "1k",
+      "source": "https://polyhaven.com/a/bark_brown_02",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_diff_1k.jpg",
+      "license": "CC0-1.0",
+      "bytes": 659592,
+      "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Poly Haven surface textures are released under CC0 1.0 Universal.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Authors and sources:
+Aerial Grass Rock — Rob Tuytel
+Grass Ground — Charlotte Baglioni
+Asphalt 02 — Rob Tuytel
+Bark Brown 02 — Rob Tuytel
+
+See provenance.json for exact source URLs, sizes and SHA256 digests.

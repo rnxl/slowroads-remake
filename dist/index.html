@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8caac0">
+  <meta name="description" content="An endless scenic driving recreation. Pick a season, follow the road, and take your time.">
+  <title>slow roads — endless driving</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="world" tabindex="0" aria-label="Three dimensional driving world"></canvas>
+  <div id="vignette"></div>
+  <main id="splash">
+    <div class="splash-center">
+      <svg class="brand-symbol" viewBox="0 0 100 100" aria-hidden="true"><path d="M29 17C12 25 9 42 12 58c3 23 23 34 43 30 24-4 36-25 32-46C83 21 67 11 52 12c-13 0-27 5-24 13 4 10 33 8 48 18 17 12 9 35-5 41"/></svg>
+      <h1>slow roads</h1>
+      <p>endless driving zen</p>
+      <button id="begin" class="begin">begin</button>
+      <div id="load-state" role="status"></div>
+    </div>
+    <div class="splash-links">
+      <a href="https://slowroads.io/" target="_blank" rel="noopener" class="splash-link"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M8 7q7-4 14 0l4 14-6 3-2-3h-6l-2 3-6-3z"/><circle cx="11" cy="15" r="2" fill="#424b55"/><circle cx="19" cy="15" r="2" fill="#424b55"/></svg><span>Original game</span></a>
+      <button id="about-open" class="splash-link">About<span class="down">▾</span></button>
+      <a href="https://store.steampowered.com/app/3431300/Slow_Roads/" target="_blank" rel="noopener" class="splash-link"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="20" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="m2 18 10 5 9-10M10 22l2-7 4-3" fill="none" stroke="currentColor" stroke-width="4"/></svg><span>Now on Steam</span></a>
+    </div>
+    <footer>Independent recreation of <a href="https://slowroads.io/" target="_blank" rel="noopener">slowroads.io</a><br>Original game by <a href="https://topograph.io/" target="_blank" rel="noopener">topograph.io</a> · recreated with Three.js</footer>
+  </main>
+  <div id="hud" hidden>
+    <div id="tutorial" class="tutorial">
+      <div><div class="key-arrange"><kbd>W</kbd><div><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div></div><span>Drive</span></div>
+      <div><div class="key-line"><kbd>F</kbd></div><span>Autodrive</span></div>
+      <div><div class="key-line"><kbd>Q</kbd><kbd>E</kbd></div><span>Change scene</span></div>
+    </div>
+    <div class="stat distance"><div id="distance">0.0</div><span id="distance-unit">KILOMETERS</span></div>
+    <div class="stat speed"><div id="speed">0.0</div><span id="speed-unit">KILOMETERS PER HOUR</span></div>
+    <div class="map-wrap"><canvas id="minimap" width="320" height="240" aria-label="Road ahead"></canvas><button id="autodrive" aria-pressed="false" title="Autodrive (F)"><span class="bracket">−</span> AUTODRIVE <span class="bracket">−</span></button></div>
+    <nav class="bottom-left" aria-label="Scene configuration"><button data-panel="world">WORLD</button><button data-panel="style">STYLE</button><button data-panel="vehicle">VEHICLE</button></nav>
+    <nav class="bottom-right" aria-label="Game controls">
+      <a class="steam-link" href="https://store.steampowered.com/app/3431300/Slow_Roads/" target="_blank" rel="noopener">STEAM VERSION <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="20" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="m2 18 10 5 9-10M10 22l2-7 4-3" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>
+      <button id="camera" class="icon-button" aria-label="Change camera" title="Change camera (C)"><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h5l2 3h3v13H4Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+      <button id="fullscreen" class="icon-button" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button>
+      <button id="sound" class="icon-button" aria-label="Enable sound" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5ZM16 8q5 4 0 8M19 4q9 8 0 16"/><path id="mute-slash" d="m3 3 18 18"/></svg></button>
+      <button id="settings" class="icon-button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><path d="m9 3 1-2h4l1 2 2 1 3 0 2 4-2 2v4l2 2-2 4h-3l-2 1-1 2h-4l-1-2-2-1H4l-2-4 2-2v-4L2 8l2-4h3z"/><circle cx="12" cy="12" r="4"/></svg></button>
+    </nav>
+    <section id="config-panel" class="config-panel" hidden aria-label="Configuration">
+      <div id="panel-world" class="panel-content">
+        <label>LOCATION<div class="selector"><button data-cycle="location:-1" aria-label="Previous location">‹</button><span id="location-name">HILLS</span><button data-cycle="location:1" aria-label="Next location">›</button></div></label>
+        <label>ROAD STYLE<div class="selector"><button data-cycle="road:-1" aria-label="Previous road style">‹</button><span id="road-name">NORMAL</span><button data-cycle="road:1" aria-label="Next road style">›</button></div></label>
+        <label>SEED<button id="random-seed" class="label-action">randomise</button><input id="seed" aria-label="World seed" value="b2005b5b" maxlength="24"></label>
+        <div class="panel-extras city-options"><span class="panel-label">CITY ROAD USERS</span><div class="road-users"><label><input type="checkbox" id="traffic-toggle" checked>Traffic</label><label><input type="checkbox" id="pedestrians-toggle" checked>Pedestrians</label><label><input type="checkbox" id="police-toggle" checked>Police</label></div><span id="city-options-help" class="panel-help">Available in the City location.</span></div>
+        <div class="panel-bottom"><span>CODE: <span id="world-code">A2-b2005b5b</span></span><button id="generate">GENERATE</button></div>
+      </div>
+      <div id="panel-style" class="panel-content" hidden>
+        <label>SEASON<div class="selector"><button data-cycle="season:-1" aria-label="Previous season">‹</button><span id="season-name">SUMMER</span><button data-cycle="season:1" aria-label="Next season">›</button></div></label>
+        <label>TIME OF DAY<div class="selector"><button data-cycle="time:-1" aria-label="Previous time of day">‹</button><span id="time-name">DAY</span><button data-cycle="time:1" aria-label="Next time of day">›</button></div></label>
+        <label>WEATHER<div class="selector"><button data-cycle="weather:-1" aria-label="Previous weather">‹</button><span id="weather-name">CLEAR</span><button data-cycle="weather:1" aria-label="Next weather">›</button></div></label>
+        <div class="panel-bottom"><span>Q / E TO CHANGE SCENE</span><button id="new-scene">NEW SCENE</button></div>
+      </div>
+      <div id="panel-vehicle" class="panel-content" hidden>
+        <label>VEHICLE<div class="selector"><button data-cycle="vehicle:-1" aria-label="Previous vehicle">‹</button><span id="vehicle-name">TESLA ROADSTER</span><button data-cycle="vehicle:1" aria-label="Next vehicle">›</button></div></label>
+        <label>PAINT<div id="paint" class="swatches"><button data-color="#e8eae4" style="--swatch:#e8eae4" aria-label="White paint" aria-pressed="true"></button><button data-color="#c82032" style="--swatch:#c82032" aria-label="Red paint"></button><button data-color="#365b73" style="--swatch:#365b73" aria-label="Blue paint"></button><button data-color="#e8b958" style="--swatch:#e8b958" aria-label="Yellow paint"></button><button data-color="#31363a" style="--swatch:#31363a" aria-label="Black paint"></button></div></label>
+        <label>CAMERA<div class="selector"><button data-cycle="camera:-1" aria-label="Previous camera">‹</button><span id="camera-name">CHASE</span><button data-cycle="camera:1" aria-label="Next camera">›</button></div></label>
+        <div class="panel-extras cap-control"><label for="speed-limit">SPEED CAP <span>km/h</span></label><input id="speed-limit" aria-label="Speed cap in kilometers per hour" aria-describedby="speed-help" value="180" inputmode="text" autocomplete="off" spellcheck="false"><span id="speed-help" class="panel-help">Enter a speed in km/h, or inf for unlimited.</span></div>
+        <div class="panel-bottom"><span>C TO CHANGE CAMERA · R TO RESET</span><button id="reset-car">RESET VEHICLE</button></div>
+      </div>
+    </section>
+    <div id="pursuit-status" role="status">Police standby · pursuit at 120 km/h</div>
+    <div id="bike-controls" hidden><button id="wheelie-toggle" aria-label="Toggle wheelie (Z)" aria-pressed="false">WHEELIE <span>[Z]</span></button><span id="wheelie-status">AUTO-BALANCE ALWAYS ON · Z to wheelie</span></div>
+    <div id="pause-indicator" hidden><span>paused</span><button id="resume">resume</button></div>
+    <div id="toast" role="status"></div>
+    <div id="touch-controls" aria-label="Touch driving controls"><div><button data-key="ArrowLeft" aria-label="Steer left">‹</button><button data-key="ArrowRight" aria-label="Steer right">›</button></div><div><button data-key="ArrowDown" aria-label="Brake">−</button><button data-key="ArrowUp" aria-label="Accelerate">+</button></div></div>
+  </div>
+  <dialog id="settings-dialog"><button class="close" aria-label="Close settings">×</button><h2>settings</h2><div class="settings-tabs"><button data-settings-tab="gameplay" class="active">GAMEPLAY</button><button data-settings-tab="graphics">GRAPHICS</button><button data-settings-tab="controls">CONTROLS</button></div><div id="settings-gameplay"><label>Speed units<select id="units"><option value="km">kilometers</option><option value="mi">miles</option></select></label><label>Master volume<input id="volume" type="range" min="0" max="1" step="0.01" value="0.3"></label><label>Drive on the<select id="drive-side"><option value="-1">left</option><option value="1">right</option></select></label><button id="restart">Start a new journey</button><button id="reset-settings">Reset settings</button><button id="return-title">Return to title</button></div><div id="settings-graphics" hidden><label>Render quality<select id="quality"><option value="1">low</option><option value="1.5" selected>high</option><option value="2">ultra</option></select></label><label>Field of view<input id="fov" type="range" min="45" max="90" value="58"></label><label>Show interface<input id="show-ui" type="checkbox" checked></label></div><div id="settings-controls" hidden><dl><dt>WASD / arrow keys</dt><dd>Drive</dd><dt>F</dt><dd>Autodrive</dd><dt>Space</dt><dd>Handbrake</dd><dt>Shift</dt><dd>Boost</dd><dt>C</dt><dd>Change camera</dd><dt>Hold B</dt><dd>Look behind</dd><dt>Hold X</dt><dd>Precision steering</dd><dt>Z (Sur-Ron)</dt><dd>Toggle auto-balanced wheelie</dd><dt>R</dt><dd>Reset vehicle</dd><dt>Q / E</dt><dd>Change scene</dd><dt>Esc / P</dt><dd>Pause</dd><dt>H</dt><dd>Hide interface</dd><dt>M</dt><dd>Toggle sound</dd></dl></div></dialog>
+  <dialog id="about-dialog"><button class="close" aria-label="Close about">×</button><h2>slow roads</h2><p>An independently built recreation of the peaceful, endless driving experience at <a href="https://slowroads.io/" target="_blank" rel="noopener">slowroads.io</a>.</p><p>Choose your scenery, take the wheel, and follow the horizon. Or press F and enjoy the view.</p><p>The original Slow Roads is created by <a href="https://topograph.io/" target="_blank" rel="noopener">topograph.io</a>. This recreation uses original procedural geometry, textures, and code.</p><button id="about-drive" class="begin">just drive</button></dialog>
+  <div id="error" hidden role="alert"><h2>The road couldn’t load</h2><p id="error-message"></p><button onclick="location.reload()">Try again</button></div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

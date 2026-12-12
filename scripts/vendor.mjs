@@ -1,0 +1,13 @@
+import { mkdir, copyFile, readdir } from 'node:fs/promises';
+await mkdir('dist/vendor', { recursive: true });
+await mkdir('dist/fonts', { recursive: true });
+for (const name of ['three.module.js', 'three.core.js']) await copyFile(`node_modules/three/build/${name}`, `dist/vendor/${name}`);
+await copyFile('node_modules/cannon-es/dist/cannon-es.js','dist/vendor/cannon-es.js');
+await copyFile('node_modules/cannon-es/LICENSE','dist/vendor/CANNON-LICENSE.txt');
+const sono = (await readdir('node_modules/@fontsource-variable/sono/files')).find(f => f === 'sono-latin-wght-normal.woff2');
+await copyFile(`node_modules/@fontsource-variable/sono/files/${sono}`, 'dist/fonts/sono.woff2');
+await copyFile('node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2', 'dist/fonts/space.woff2');
+await copyFile('node_modules/three/LICENSE', 'dist/vendor/THREE-LICENSE.txt');
+await copyFile('node_modules/@fontsource-variable/sono/LICENSE', 'dist/fonts/SONO-LICENSE.txt');
+await copyFile('node_modules/@fontsource/space-grotesk/LICENSE', 'dist/fonts/SPACE-LICENSE.txt');
+console.log('Local renderer and fonts bundled.');
